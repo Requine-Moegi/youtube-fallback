@@ -19,7 +19,7 @@ DroppedNeedle only installs plugins from **public** GitHub repositories, with `p
 
 A plain repository URL installs the latest [GitHub release](https://github.com/Requine-Moegi/youtube-fallback/releases), pinned to that release's commit. To pin a specific release, use:
 
-`https://github.com/Requine-Moegi/youtube-fallback/releases/tag/v1.0.0`
+`https://github.com/Requine-Moegi/youtube-fallback/releases/tag/v1.0.1`
 
 yt-dlp is **not** shipped in this repository. If it is already on the server at `/app/plugins/.tools/yt-dlp`, leave the **yt-dlp path** setting empty. Otherwise install yt-dlp yourself and set that path.
 
@@ -28,7 +28,7 @@ yt-dlp is **not** shipped in this repository. If it is already on the server at 
 - **Review mode** — `hold` (default): files land in To decide so you can listen before importing. `pick`: results are offered only when you pick a copy by hand, and a confirmed pick imports straight away.
 - **yt-dlp path** — leave empty to use `/app/plugins/.tools/yt-dlp`.
 
-Album playlists are never taken automatically; they only show up when you pick a copy by hand.
+Album playlists are never taken automatically; they only show up when you pick a copy by hand. Each result's title includes the full YouTube watch or playlist URL, so you can copy it and check the upload yourself. DroppedNeedle shows that title as plain text (hover to see the whole line), not as a clickable link.
 
 ## Update
 

@@ -194,7 +194,7 @@ class YouTubeFallback:
             else:
                 score = REJECT
             mins = f"{int(dur) // 60}:{int(dur) % 60:02d}" if dur else "?"
-            label = f"{title} [{channel}, {mins}] (YouTube, lossy Opus/AAC ~130 kbps)"
+            label = f"{title} [{channel}, {mins}] (YouTube, lossy Opus/AAC ~130 kbps) https://www.youtube.com/watch?v={vid}"
             payload = {"kind": "video", "id": vid, "artist": artist_name, "title": track_title,
                        "album": album_title or ""}
             results.append(self._result(label, score, payload, ".opus"))
@@ -231,7 +231,7 @@ class YouTubeFallback:
             raw -= self._version_penalty(title, album_title)
             # Albums are never fetched by themselves: a person picks them.
             score = min(MANUAL_TOP, MANUAL_MIN + 0.15 * raw) if raw >= 0.3 else REJECT
-            label = f"{title} [{channel}] (YouTube playlist, lossy Opus/AAC ~130 kbps)"
+            label = f"{title} [{channel}] (YouTube playlist, lossy Opus/AAC ~130 kbps) https://www.youtube.com/playlist?list={pid}"
             payload = {"kind": "playlist", "id": pid, "artist": artist_name, "title": "",
                        "album": album_title}
             results.append(self._result(label, score, payload, ".opus"))

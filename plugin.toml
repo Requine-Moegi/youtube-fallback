@@ -1,7 +1,7 @@
 [plugin]
 name = "youtube-fallback"
 display_name = "YouTube (last resort)"
-version = "1.0.0"
+version = "1.0.1"
 api_version = 2
 entrypoint = "plugin:YouTubeFallback"
 capabilities = ["download_client", "indexer"]
