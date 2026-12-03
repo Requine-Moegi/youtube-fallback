@@ -1,0 +1,28 @@
+[plugin]
+name = "youtube-fallback"
+display_name = "YouTube (last resort)"
+version = "1.0.0"
+api_version = 2
+entrypoint = "plugin:YouTubeFallback"
+capabilities = ["download_client", "indexer"]
+description = "Last-resort source: finds songs on YouTube with yt-dlp. Files are lossy (Opus or AAC, about 130 kbps) and are held for review before import."
+author = "Proxmox Manager for Kai"
+
+[[capability]]
+id = "download_client"
+source = "youtube-fallback"
+display_name = "YouTube (last resort)"
+
+[[capability]]
+id = "indexer"
+target_source = "plugin:youtube-fallback"
+
+[[settings]]
+key = "review_mode"
+label = "Review mode"
+help = "hold (default): files land in To decide on the Downloads page so you can listen before importing. pick: results are offered only when you pick a copy by hand, and a confirmed pick imports straight away."
+
+[[settings]]
+key = "ytdlp_path"
+label = "yt-dlp path"
+help = "Leave empty for /app/plugins/.tools/yt-dlp"
